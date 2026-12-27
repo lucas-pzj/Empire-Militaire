@@ -47,7 +47,7 @@ const missD = m => m.ty === 'tac' ? (m.real ? OBJ[m.ob].d : OBJ[m.ob].d + (m.ob 
 const missN = m => m.real ? m.nm + (m.big ? '' : ', ' + m.lieu) : m.nm;
 function sitGo(o, cb) { sitStart(o, r => { const x = cb(r); if (x) Q.unshift(x); }); }
 function missGo(id, auto) {
-  const m = S.miss.find(x => x.id === id); if (!m || S.didM) return; if (m.ty === 'sit') { sitGo({dk: m.dk, nm: missN(m), sub: m.th ? cap1(auT(m.th)) : 'Trois situations, tes choix', t: m.t, real: m.real, hard: m.dk === 'int' ? lvlC() * 1.5 : m.lvl * 7}, r => missEnd(m, r)); return; }
+  const m = S.miss.find(x => x.id === id); if (!m || S.didM) return; if (m.ty === 'sit') { sitGo({dk: m.dk, nm: missN(m), sub: m.th ? cap1(auT(m.th)) : 'Trois situations, tes choix', t: m.t, real: m.real, hard: m.dk === 'int' ? lvlC() * 1.6 - 10 : (m.lvl - 2) * 7}, r => missEnd(m, r)); return; }
   if (S.ox) S.flags.briefT = S.t; const sq = mkSquad(m.real), o = {ob: m.ob, t: m.t, lvl: m.lvl, sq, nf: foesN(m.ob, m.lvl, sq.length), real: m.real}; if (auto) { const r = tacRes(tacAuto(o)); r.score = Math.round(r.score * 0.88); r.au = 1; Q.unshift(missEnd(m, r)); return; } tacOpen(o, r => { Q.unshift(missEnd(m, r)); GM = null; });
 }
 function missEnd(m, r) {
