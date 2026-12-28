@@ -78,10 +78,16 @@ function oxBack() {
 }
 
 // ---------- Un mois qui passe ----------
+// ce que coûte un mois : presque rien en opération, pas de loyer à la caserne, et le train de vie monte avec la solde
+function depenses(sl) {
+  const duo = S.love && S.love.st, home = S.house || duo;
+  if (S.ox) spend(60, 'foyer'); else { spend(home ? 310 : 190, 'bouffe'); spend(130 + sl * 0.06 + Math.max(0, sl - 2000) * 0.22, 'sorties'); if (!S.car) spend(90, 'trajets'); if (duo && !S.house) spend(390, 'maison'); }
+  spend(45, 'abo'); spend(sl * Math.min(0.26, 0.05 + sl / 50000), 'impots');
+}
 function nextMonth() {
   if (S.over) return; S.mon = {}; const c0 = S.cash, ex = S.ox; S.pickd = null;
   // l'argent
-  const sl = solde(); earn(S.arr ? sl * 0.5 : sl, 'solde'); if (S.ox) earn(sl * 0.55, 'prime'); spend(S.ox ? sl * 0.18 : 560 + sl * 0.54 + (S.love && S.love.st ? -120 : 0), 'vie'); if (S.kids.length) spend(S.kids.length * 210, 'enfants'); if (S.house) spend([0, 0, 380, 900][S.house], 'maison'); if (S.car) spend([0, 90, 170, 420][S.car], 'auto'); if (S.cash < 0) { spend(Math.min(160, -S.cash * 0.02 + 12), 'agios'); fx({moral: -2}); }
+  const sl = solde(); earn(S.arr ? sl * 0.5 : sl, 'solde'); if (S.ox) earn(sl * 0.55, 'prime'); depenses(sl); if (S.kids.length) spend(S.kids.length * 210, 'enfants'); if (S.house) spend([0, 0, 380, 900][S.house], 'maison'); if (S.car) spend([0, 90, 170, 420][S.car], 'auto'); if (S.cash < 0) { spend(Math.min(160, -S.cash * 0.02 + 12), 'agios'); fx({moral: -2}); }
   // le corps et la tête
   S.fat = clamp(S.fat - (S.ox ? 4 : 8) - bon('rep', 0)); S.sante = clamp(S.sante + (S.age < 40 ? 2 : 1) - (S.fat > 85 ? 4 : 0)); S.moral = clamp(S.moral + (52 - S.moral) * 0.06 - (S.ox ? 1.5 : 0) - (S.fat > 75 ? 2 : 0) - (S.nui > 55 ? 2 : 0)); S.nui = clamp(S.nui - (S.ox ? 0.3 : 1.6)); S.coh = clamp(S.coh - (S.coh > 60 ? 1.4 : 0.4)); S.louche = clamp(S.louche - 1.2); if (S.note > 60) S.note = clamp(S.note - 0.5); if (S.t - (S.seen.miss == null ? S.t : S.seen.miss) > 3 && !S.stg && !S.hop) S.note = clamp(S.note - 1.2); S.pol = clamp(S.pol - (S.pol > 40 ? 0.5 : 0.1)); if (S.age > 42) S.sk.phy = clamp(S.sk.phy - 0.12);
   S.fam.mum.rel = clamp(S.fam.mum.rel - (S.ox ? 1.4 : 0.8), 10); if (S.love) S.love.rel = clamp(S.love.rel - (S.ox ? (S.love.st === 2 ? 2.6 : 3.4) : S.love.st ? 0.7 : 1.4)); for (const p of S.crew) { if (p.bl) { p.bl--; if (!p.bl) { p.mood = 60; note(nm(p) + ' est de retour'); } } p.rel = clamp(p.rel - 0.25); }
@@ -98,7 +104,7 @@ function nextMonth() {
   if (S.flags.bebe && S.flags.bebe > 1 && S.t >= S.flags.bebe && S.love) { S.flags.bebe = 0; pushModal(bebeModal()); }
   if (S.crew.length < 6 && !S.ox && chance(S.crew.length < 4 ? 0.8 : 0.18)) { const miss = ['fus', 'mit', 'inf', 'pre', 'sap'].filter(c => !S.crew.some(p => p.cls === c)), p = mkCrew({cls: miss[0] || null}); S.crew.push(p); pushModal({who: p.id, cat: 'gala', title: 'Une nouvelle tête', sub: p.n + ' ' + p.sur + ', ' + clsN(p).toLowerCase(), res: gx(p, '{Il|Elle} ') + TRT[p.tr].d + '. Première phrase : « ' + TRT[p.tr].q[0] + ' »'}); logm(p.n + ' ' + p.sur + ' rejoint la bande.'); }
   crises(); if (!S.over && Q.length < 2) { const e = pickEv(); if (e) pushModal(e); }
-  if (S.cash >= 1e5) ach('riche'); makeMiss(); S.last = {dc: S.cash - c0, mon: S.mon}; S.hist.cash.push(Math.round(S.cash)); S.hist.note.push(Math.round(S.note)); if (S.hist.cash.length > 120) { S.hist.cash.shift(); S.hist.note.shift(); } if (!S.over && S.age >= 60) pushModal(finModal('age'));
+  if (S.cash >= 1e5) ach('riche'); makeMiss(); S.last = {ox: ex ? 1 : 0, dc: S.cash - c0, mon: S.mon}; S.hist.cash.push(Math.round(S.cash)); S.hist.note.push(Math.round(S.note)); if (S.hist.cash.length > 120) { S.hist.cash.shift(); S.hist.note.shift(); } if (!S.over && S.age >= 60) pushModal(finModal('age'));
 }
 const bebeModal = () => { const g = chance(0.5) ? 'h' : 'f', d = nmFree(g); return {who2: loveP(), cat: 'gala', md: 90, title: g === 'h' ? 'C’est un garçon' : 'C’est une fille', text: `<p>${S.ox ? 'Tu l’apprends par radio, au milieu de nulle part. Trois kilos quatre. Toute la section a crié. L’ennemi aussi, sans doute, de surprise.' : 'Cinq heures du matin. Trois kilos quatre. Un cri de sergent-chef.'}</p><label class="fld">Son prénom<input type="text" id="bbn" data-k="nm" maxlength="14" value="${esc(d)}" autocomplete="off"></label>`, choices: [{l: 'C’est décidé', f: v => { const n = (v.nm || d).trim() || d; S.kids.push({n, g, age: 0}); ach('bebe'); logm('Naissance de ' + n + '.'); return n + ' t’a serré le doigt. Fort. Bon pour le service.' + fx({moral: 18, love: 10, nui: -8}); }}]}; };
 
