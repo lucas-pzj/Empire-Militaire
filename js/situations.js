@@ -49,7 +49,7 @@ const SITN = {pat: 'Patrouille', int: 'Mission au pays', sel: 'Épreuves', cmd: 
 
 // ---------- Le déroulé : trois situations, un résultat ----------
 let SIT = null;
-const probS = (k, d) => Math.round(clamp(54 + (S.sk[k] - d) * 0.95 + (S.coh - 45) * 0.16 - (S.fat > 70 ? 9 : 0) + df().sit, 8, 95));
+const probS = (k, d) => Math.round(clamp(54 + (S.sk[k] - d) * 0.95 + (S.coh - 45) * 0.16 - (S.fat > 70 ? 9 : 0) + df().sit + bon('sit', 0) + (SIT ? bonT(SIT.o.t) + (bon('dk', {})[SIT.dk] || 0) : 0), 8, 95));
 const oddT = p => p >= 78 ? 'presque sûr' : p >= 58 ? 'plutôt bien parti' : p >= 40 ? 'ça peut casser' : 'très risqué', oddC = p => p >= 58 ? 'g' : p >= 40 ? 'y' : 'r';
 function sitStart(o, cb) {
   const seen = S.flags.vu = S.flags.vu || {}, all = DECK[o.dk].map((_, i) => i), k = i => seen[o.dk + i] || 0, L = shuf(all).sort((a, b) => k(a) - k(b)).slice(0, o.n || 3); for (const i of L) seen[o.dk + i] = (seen[o.dk + i] || 0) + 1;

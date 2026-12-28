@@ -170,7 +170,7 @@ const TXT = (x, y, w, s, f, t, o) => `<text x="${x}" y="${y}" font-size="${s}" f
 function lines(t, mx) { const w = String(t).toUpperCase().split(/\s+/), L = []; let c = ''; for (const x of w) { if (c && (c + ' ' + x).length > mx) { L.push(c); c = x; } else c = c ? c + ' ' + x : x; } if (c) L.push(c); return L.slice(0, 4); }
 
 // ---------- L'uniforme : le même visage, habillé par l'armée ----------
-const CAMO = {fr: '#6f7a45', us: '#8b8560', uk: '#7c7a4a', pt: '#647245'}, HELM = {fr: '#7d8652', us: '#9a9270', uk: '#8a8858', pt: '#717c4d'};
+const coA = i => Object.fromEntries(AKS.map(k => [k, ARM[k].co[i]])), CAMO = coA(0), DARK = coA(1), HELM = coA(2);
 function milLk(l, mode, o) {
   o = o || {}; const a = o.arm || 'fr', L = Object.assign({}, l, {ch: 'non', top: 'treillis', tc: CAMO[a], gl: ['chrome', 'coeur', 'soleil'].includes(l.gl) ? 'non' : l.gl, gri: 0, mk: null, tat: null}), U = ARM[a].u[o.unit] || Object.values(ARM[a].u)[0];
   if (l.hat === 'casque' || l.hat) L.hat = null; if (mode === 'field') { L.hat = 'helm'; L.hatc = HELM[a]; } else if (mode === 'parade') { L.top = 'parade'; L.tc = '#2b3350'; L.hat = 'kepi'; L.hatc = '#2b3350'; } else if (mode === 'base') { L.hat = 'beret'; L.hatc = U.b; } return L;

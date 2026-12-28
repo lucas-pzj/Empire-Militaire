@@ -66,11 +66,11 @@ const jobL = () => isO() && S.gr === 9 ? cap1(armO().top) : gradeN();
 const poor = a => S.cash >= a ? false : 'Il te manque ' + fmt(a - S.cash);
 function spend(a, k) { a = Math.round(a); S.cash -= a; k = k || 'vie'; S.mon[k] = (S.mon[k] || 0) - a; return a; }
 function earn(a, k) { a = Math.round(a); S.cash += a; k = k || 'div'; S.mon[k] = (S.mon[k] || 0) + a; return a; }
-const solde = () => Math.round((isO() ? [2300, 2700, 3300, 4000, 4700, 5500, 6300, 7200, 8200, 9400][S.gr] : [1650, 1750, 1850, 1950, 2150, 2350, 2600, 2850, 3100][S.gr]) * (unitO().el ? 1.18 : 1) / 10) * 10;
+const solde = () => Math.round((isO() ? [2300, 2700, 3300, 4000, 4700, 5500, 6300, 7200, 8200, 9400][S.gr] : [1650, 1750, 1850, 1950, 2150, 2350, 2600, 2850, 3100][Math.min(8, S.gr)]) * (unitO().el ? 1.18 : 1) * bon('so', 1) / 10) * 10;
 
 // ---------- Effets : applique et renvoie un petit résumé lisible ----------
 const FXN = {note: 'notation', moral: 'moral', fat: 'fatigue', sante: 'santé', coh: 'cohésion', louche: 'soupçons', pol: 'ministère', nui: 'nuits agitées', phy: 'physique', tir: 'tir', tac: 'tactique', cmd: 'commandement', san: 'sang-froid'};
-const softG = (k, b, v) => SKK.includes(k) && v > 0 ? v * Math.max(0.05, 1 - b / 101) : k === 'note' && v > 0 ? v * Math.max(0.1, 1 - Math.max(0, b - 30) / 72) : k === 'coh' && v > 0 ? v * Math.max(0.08, 1 - Math.max(0, b - 40) / 62) : k === 'moral' && v > 0 ? v * Math.max(0.25, 1 - Math.max(0, b - 45) / 75) : k === 'pol' && v > 0 ? v * Math.max(0.3, 1 - b / 130) : k === 'louche' && v > 0 ? v * df().lo : v;
+const softG = (k, b, v) => SKK.includes(k) && v > 0 ? v * Math.max(0.05, 1 - b / 101) : k === 'nui' && v > 0 ? v * bon('nui', 1) : k === 'note' && v > 0 ? v * bon('note', 1) * Math.max(0.1, 1 - Math.max(0, b - 30) / 72) : k === 'coh' && v > 0 ? v * Math.max(0.08, 1 - Math.max(0, b - 40) / 62) : k === 'moral' && v > 0 ? v * Math.max(0.25, 1 - Math.max(0, b - 45) / 75) : k === 'pol' && v > 0 ? v * Math.max(0.3, 1 - b / 130) : k === 'louche' && v > 0 ? v * df().lo : v;
 function fx(o) {
   const c = []; if (!o) return '';
   if (o.cash) { const v = Math.round(o.cash); S.cash += v; S.mon.div = (S.mon.div || 0) + v; c.push(sfmt(v)); }
@@ -102,12 +102,13 @@ function newGame(o) {
     sk: off ? {phy: 26, tir: 22, tac: 34, cmd: 28, san: 24} : {phy: 30, tir: 24, tac: 14, cmd: 12, san: 24}, wk: 3, used: {}, stg: null, stgs: {}, ox: null, oxl: -9, war: {tar: 46, zem: 40, sol: 30, kor: 12}, big: 0,
     crew: [], morts: [], anc: [], riv: null, fam: {mum: {rel: 70, mood: 60}, sib: null}, love: null, kids: [], house: 0, car: 0, med: [0, 0, 0, 0], sms: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, last: null, hist: {cash: [], note: []},
     miss: [], didM: 0, hop: 0, arr: 0, conc: 0, over: null, savedAt: 0, tab: 'home'};
+  for (const k in bon('sk', {})) S.sk[k] += bon('sk', {})[k]; S.coh += bon('coh', 0); S.pol += bon('pol', 0);
   const sg = chance(0.5) ? 'h' : 'f'; S.fam.sib = {n: nmFree(sg), g: sg, age: S.age + (chance(0.5) ? 3 : -3)};
   for (const c of ['fus', 'mit', 'inf', 'pre']) S.crew.push(mkCrew({cls: c}));
-  S.riv = mkRiv(); makeMiss(); firstMod(); logm(off ? 'Sortie ' + (S.arm === 'pt' ? 'de ' : 'de ') + armO().ecol.split(',')[0].replace('l’', 'l’') + '. Gants blancs, chaussures neuves, trente paires d’yeux qui attendent.' : 'Un sac, une tondeuse, un lit trop court. Bienvenue ' + aV(unitO().v) + '.');
+  S.riv = mkRiv(); makeMiss(); firstMod(); logm(off ? ('Sortie de ' + armO().ecol.split(',')[0]).replace('de le ', 'du ') + '. Gants blancs, chaussures neuves, trente paires d’yeux qui attendent.' : 'Un sac, une tondeuse, un lit trop court. Bienvenue ' + aV(unitO().v) + '.');
   S.hist.cash.push(S.cash); S.hist.note.push(S.note); return S;
 }
-const aV = v => 'à ' + v;
+const aV = v => /^dans /.test(v) ? v : 'à ' + v;
 
 // ---------- Compatibilité des sauvegardes ----------
 function ensure(o) {

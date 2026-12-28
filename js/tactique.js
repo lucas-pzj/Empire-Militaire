@@ -108,10 +108,10 @@ function tacNew(o) {
   return T;
 }
 // ta section, prête à partir
-function mkSquad(real) {
-  const me0 = {id: 'me', n: S.name, cls: 'chef', hp: 10, ac: 52 + S.sk.tir * 0.4 + (S.stgs.tireur ? 4 : 0) - (S.fat > 70 ? 6 : 0), gr: 1 + (S.stgs.commando ? 1 : 0), sp: 9, cd: 0}; me0.hp += Math.floor(S.sk.phy / 30); me0.mx = me0.hp;
+function mkSquad(real, t) {
+  const me0 = {id: 'me', n: S.name, cls: 'chef', hp: 10, ac: 52 + bon('ac', 0) + bonT(t) * 0.4 + S.sk.tir * 0.4 + (S.stgs.tireur ? 4 : 0) - (S.fat > 70 ? 6 : 0), gr: 1 + bon('gr', 0) + (S.stgs.commando ? 1 : 0), sp: 9, cd: 0}; me0.hp += Math.floor(S.sk.phy / 30) + bon('hp', 0); me0.mx = me0.hp;
   const L = squad().slice().sort((a, b) => (S.pickd && S.pickd[b.id] ? 1 : 0) - (S.pickd && S.pickd[a.id] ? 1 : 0) || b.rel + b.aim - a.rel - a.aim), seen = {}, A = L.filter(p => seen[p.cls] ? 0 : seen[p.cls] = 1), B = A.concat(L.filter(p => !A.includes(p))).slice(0, 4);
-  const R = B.map(p => { const C = CLS[p.cls], h = C.hp + (p.tr === 'costaud' ? 2 : 0); return {id: p.id, n: p.n, cls: p.cls, hp: h, mx: h, ac: 50 + p.aim * 0.42 + (S.coh - 45) * 0.08, gr: C.gr, sp: C.sp === 'soi' ? 2 : 9}; }); return [me0].concat(R);
+  const R = B.map(p => { const C = CLS[p.cls], h = C.hp + (p.tr === 'costaud' ? 2 : 0) + bon('hp', 0); return {id: p.id, n: p.n, cls: p.cls, hp: h, mx: h, ac: 50 + bon('ac', 0) + bonT(t) * 0.4 + p.aim * 0.42 + (S.coh - 45) * 0.08, gr: C.gr, sp: C.sp === 'soi' ? 2 + bon('soi', 0) : 9}; }); return [me0].concat(R);
 }
 const foesN = (ob, lvl, n) => Math.max(2, Math.round((ob === 'ten' ? 2.2 : ob === 'sau' || ob === 'sab' ? 2.9 : 3.1) + lvl * 0.52 + df().nb + (n - 5) * 0.7));
 function tacRes(T) { const A = T.U.filter(u => u.s === 'a' && !u.civ), up = A.filter(u => !u.dn).length, w = T.over > 0; return {win: w, score: Math.round(w ? 58 + up / A.length * 30 + clamp(12 - T.n, 0, 12) : 8 + Math.min(30, T.kills * 6)), down: A.filter(u => u.dn).map(u => u.id), kills: T.kills, n: T.n, U: A, mk: (A.find(u => u.id === 'me') || {}).k || 0}; }
