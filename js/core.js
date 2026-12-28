@@ -99,10 +99,10 @@ function newGame(o) {
   const off = o.start === 'o';
   S = {v: VERSION, gid: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), name: o.name, sur: o.sur, g: o.g, look: o.look || 0, start: o.start, arm: o.arm, unit: o.unit, diff: +o.diff,
     tr: off ? 'o' : 'e', gr: 0, tg: 0, t: 8, age: off ? 22 : 18, am: 0, cash: off ? 1900 : 600, note: off ? 32 : 26, moral: 66, fat: 14, sante: 92, coh: off ? 22 : 34, louche: 0, pol: off ? 14 : 4, nui: 0,
-    sk: off ? {phy: 26, tir: 22, tac: 34, cmd: 28, san: 24} : {phy: 30, tir: 24, tac: 14, cmd: 12, san: 24}, wk: 3, used: {}, stg: null, stgs: {}, ox: null, oxl: -9, war: {tar: 46, zem: 40, sol: 30, kor: 12}, big: 0,
+    sk: off ? {phy: 26, tir: 22, tac: 34, cmd: 28, san: 24} : {phy: 30, tir: 24, tac: 14, cmd: 12, san: 24}, wk: 3, used: {}, stg: null, stgs: {}, ox: null, oxl: -9, war: Object.assign({}, WAR0), pays: null, big: 0,
     crew: [], morts: [], anc: [], riv: null, fam: {mum: {rel: 70, mood: 60}, sib: null}, love: null, kids: [], house: 0, car: 0, med: [0, 0, 0, 0], sms: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, last: null, hist: {cash: [], note: []},
     miss: [], didM: 0, hop: 0, arr: 0, conc: 0, over: null, savedAt: 0, tab: 'home'};
-  for (const k in bon('sk', {})) S.sk[k] += bon('sk', {})[k]; S.coh += bon('coh', 0); S.pol += bon('pol', 0);
+  paysOk(S); for (const k in bon('sk', {})) S.sk[k] += bon('sk', {})[k]; S.coh += bon('coh', 0); S.pol += bon('pol', 0);
   const sg = chance(0.5) ? 'h' : 'f'; S.fam.sib = {n: nmFree(sg), g: sg, age: S.age + (chance(0.5) ? 3 : -3)};
   for (const c of ['fus', 'mit', 'inf', 'pre']) S.crew.push(mkCrew({cls: c}));
   S.riv = mkRiv(); makeMiss(); firstMod(); logm(off ? ('Sortie de ' + armO().ecol.split(',')[0]).replace('de le ', 'du ') + '. Gants blancs, chaussures neuves, trente paires d’yeux qui attendent.' : 'Un sac, une tondeuse, un lit trop court. Bienvenue ' + aV(unitO().v) + '.');
@@ -114,7 +114,7 @@ const aV = v => /^dans /.test(v) ? v : 'à ' + v;
 function ensure(o) {
   if (!o || typeof o !== 'object' || !o.name || !ARM[o.arm] || !ARM[o.arm].u[o.unit] || !Array.isArray(o.crew) || !o.sk || o.sk.san == null || !o.war || !o.fam) return null;
   const d = {used: {}, stgs: {}, morts: [], anc: [], kids: [], med: [0, 0, 0, 0], sms: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, miss: [], hist: {cash: [], note: []}};
-  for (const k in d) if (o[k] == null) o[k] = d[k]; if (o.diff == null) o.diff = 1; if (!o.gid) o.gid = 'p' + hsh(o.name + o.sur); return o;
+  for (const k in d) if (o[k] == null) o[k] = d[k]; if (o.diff == null) o.diff = 1; if (!o.gid) o.gid = 'p' + hsh(o.name + o.sur); return paysOk(o);
 }
 
 // ---------- Sauvegardes (navigateur + compte) ----------

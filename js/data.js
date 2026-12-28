@@ -76,15 +76,7 @@ const STG = {
   secours: {n: 'Secourisme de combat', e: '⛑️', k: 'san', d: 'Garder les mains calmes quand tout le reste tremble.', m: 1, c: 0, b: 1}
 };
 
-// ---------- Le monde : des pays inventés, des guerres inventées ----------
-const THE = {
-  tar: {n: 'Tarnek', e: '🏔️', t: 'mont', d: 'Des cols à trois mille mètres et une milice qui connaît chaque caillou.', en: 'la Ligue Grise', x: 62, y: 40},
-  zem: {n: 'Zembara', e: '🏜️', t: 'des', d: 'Du sable, deux routes, trois puits. Tout le monde veut les trois puits.', en: 'les Colonnes de Sel', x: 47, y: 62},
-  sol: {n: 'îles Solvar', e: '🌴', t: 'jun', d: 'Un archipel, une forêt trempée, et des pirates qui ont fait des études.', en: 'les Écumeurs', x: 80, y: 72},
-  kor: {n: 'Kordovie', e: '🏙️', t: 'vil', d: 'Un vrai pays, une vraie armée, un maréchal en uniforme blanc.', en: 'l’armée du maréchal Drovak', x: 57, y: 24}
-}, THK = Object.keys(THE);
-const auT = k => k === 'tar' ? 'au Tarnek' : k === 'zem' ? 'au Zembara' : k === 'sol' ? 'aux îles Solvar' : 'en Kordovie', duT = k => k === 'tar' ? 'du Tarnek' : k === 'zem' ? 'du Zembara' : k === 'sol' ? 'des îles Solvar' : 'de Kordovie';
-const LIEU = {tar: ['le col de Vahr', 'le village d’Oremna', 'la passe des Corbeaux', 'l’ancien observatoire', 'le pont de Drisk'], zem: ['le puits d’Aldour', 'la piste nord', 'le fort de Kessane', 'la carrière rouge', 'l’aérodrome de Tibrane'], sol: ['la crique aux Lanternes', 'la plantation Morel', 'le phare de Solvar', 'la rivière Nambé', 'le port d’Issoa'], kor: ['la gare de Velgrad', 'l’usine de tracteurs', 'le quartier des Tanneurs', 'le pont Drovak', 'l’immeuble de la télévision']};
+// ---------- Le monde : voir monde.js ----------
 const OPN = ['Mistral', 'Lynx', 'Granit', 'Hermine', 'Basalte', 'Tramontane', 'Vautour', 'Cobalt', 'Épervier Bleu', 'Orage', 'Sirocco', 'Citadelle', 'Aurore', 'Fauve', 'Ardoise'];
 
 // ---------- Les postes de la bande ----------

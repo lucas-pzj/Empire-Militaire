@@ -14,7 +14,7 @@ function block(T, x, y) {
   return `<g class="blk" data-y="${y}" id="b${x}_${y}" transform="translate(${px} ${py - 8})">${s}</g>`;
 }
 function unitG(T, u) {
-  const me1 = u.id === 'me', p = me1 ? 'me' : u.s === 'a' && !u.civ ? S.crew.find(q => q.id === u.id) : null, F = FOE[T.th], body = u.civ ? troop({c: '#d9d2c3', d: '#6a6f86', w: 'civ', sk: 1}) : p ? myT(p, u.cls) : troop({c: F[0], d: F[1], foe: F[2], w: u.cls, sk: u.z});
+  const me1 = u.id === 'me', p = me1 ? 'me' : u.s === 'a' && !u.civ ? S.crew.find(q => q.id === u.id) : null, F = T.o.kor ? foeC() : FOE[T.th], body = u.civ ? troop({c: '#d9d2c3', d: '#6a6f86', w: 'civ', sk: 1}) : p ? myT(p, u.cls) : troop({c: F[0], d: F[1], foe: F[2], w: u.cls, sk: T.o.kor ? foeSk(u.z) : u.z});
   return `<g class="un ${u.s}${me1 ? ' me' : ''}" id="u${u.id}" data-y="${u.y}" style="transform:translate(${CX(u.x)}px,${CY(u.y)}px)"><g class="ring"><ellipse cx="0" cy="0" rx="21" ry="8"/></g><g class="bdy" style="transform:scaleX(${u.f || 1})">${body}</g><g class="hpb"></g><g class="tagu"></g></g>`;
 }
 function hpBar(u) { const w = 32, n = u.mx, o = u.hp / n; return `<rect x="-17" y="-72" width="34" height="6.500" rx="3" fill="#10130a"/><rect x="-16" y="-71" width="${Math.max(0, w * o).toFixed(1)}" height="4.500" rx="2" fill="${u.s === 'e' ? '#ff5a4d' : o > .6 ? '#7be08a' : o > .3 ? '#ffc93e' : '#ff7a4d'}"/>`; }
