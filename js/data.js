@@ -58,9 +58,9 @@ const SOON = [['tie', 'Patron d’armée privée', 'Des contrats, des hommes, du
 // ---------- Compétences ----------
 const SKL = {phy: ['Physique', '🏃'], tir: ['Tir', '🎯'], tac: ['Tactique', '🧭'], cmd: ['Commandement', '📣'], san: ['Sang-froid', '🧊']}, SKK = Object.keys(SKL);
 
-// ---------- Avancement : mois dans le grade, notation demandée, stage demandé ----------
-const PRE = [[5, 24], [9, 34, 'equipe'], [14, 42], [18, 48, 'groupe'], [26, 54], [30, 60, 'section'], [34, 66], [36, 70]];
-const PRO = [[15, 36], [24, 44], [34, 52, 'compagnie'], [40, 58, 'guerre'], [44, 63], [48, 68, 'hautes'], [42, 72], [42, 76], [46, 80]];
+// ---------- Avancement : notation demandée, stage demandé ----------
+const PRE = [[24], [34, 'equipe'], [42], [48, 'groupe'], [54], [60, 'section'], [66], [70]];
+const PRO = [[36], [44], [52, 'compagnie'], [58, 'guerre'], [63], [68, 'hautes'], [72], [76], [80]];
 const CMDN = ['ta section, 30 personnes', 'ta section, 30 personnes', 'une compagnie, 140 personnes', 'des opérations de bataillon', 'un bataillon, 900 personnes', 'un régiment, 1 100 personnes', 'une brigade, 6 000 personnes', 'une division, 20 000 personnes', 'un corps d’armée, 45 000 personnes', 'l’armée entière'];
 const ROLN = ['tu portes ton sac, et parfois celui du voisin', 'tu connais le métier, on te confie la radio', 'chef d’équipe : quatre personnes te regardent', 'chef de groupe : huit personnes te suivent', 'adjoint de la section : trente personnes, et le lieutenant à éduquer', 'la mémoire du régiment : même le colonel t’écoute'];
 const STG = {
